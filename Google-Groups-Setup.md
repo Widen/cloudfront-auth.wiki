@@ -1,6 +1,6 @@
 # Setup to use Google Groups to authorize users
 
-1.
+1. Download your service account file
 
 ```
 {
@@ -18,3 +18,4 @@
 }
 
 ```
+2. Add 'cloudfront_authz_groups'
