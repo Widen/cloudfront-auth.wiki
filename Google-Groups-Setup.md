@@ -16,7 +16,7 @@
 }
 
 ```
-2. Add 'cloudfront_authz_groups' to the service account file and set its value to an array of google groups that you want the user to be a part of.
+2. Add **'cloudfront_authz_groups'** to the service account file and set its value to an array of google groups that you want the user to be a part of.
 ```
 {
   "type": "service_account",
