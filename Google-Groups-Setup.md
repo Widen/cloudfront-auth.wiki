@@ -1,4 +1,24 @@
-# Setup to use Google Groups to authorize users
+# Google Groups Authorization
+
+For fine-grained authorization control when using Google authentication a Google Groups lookup provider is provided. This is very handy if your development group already using groups mailing lists.
+
+The setup is a bit tricky, but the basic setups are:
+  1. Create a Google APIs service account
+  1. Add Google G-Suite permissions to the service account
+  1. Run the cloudfront-auth build to bundle the authentication provider into the Lambda ZIP
+
+# Setup
+
+1. Perform the following steps using the Google [Developers Console](https://console.developers.google.com/)
+    - Select the Project you created following the main README
+    - On the Dashboard page, choose **Enable APIs and Services**
+    - Enable two services: **Admin SDK** and **Google+ API**
+    - On the **Credentials** page select **Service account key** from the Create credentials menu
+    - Choose *New service account* for the Service Account and enter a name (e.g `groups-query`); set **Role** selector to **Project --> Viewer**; set key type to JSON
+    - Clicking create will download a JSON file; save the file as `google-groups-auth.json` in your cloned cloudfront-auth project directory
+
+1. Perform the following setup as an administrator using the [G-Suite Console](https://admin.google.com/)
+
 
 1. Download your service account file
 ```
