@@ -4,6 +4,7 @@ For fine-grained authorization control when using Google authentication a Google
 
 The setup is a bit tricky, but the basic setups are:
   1. Create a Google APIs service account
+  1. Edit JSON credentials file to add permissioned groups
   1. Add Google G-Suite permissions to the service account
   1. Run the cloudfront-auth build to bundle the authentication provider into the Lambda ZIP
 
@@ -15,28 +16,9 @@ The setup is a bit tricky, but the basic setups are:
     - Enable two services: **Admin SDK** and **Google+ API**
     - On the **Credentials** page select **Service account key** from the Create credentials menu
     - Choose *New service account* for the Service Account and enter a name (e.g `groups-query`); set **Role** selector to **Project --> Viewer**; set key type to JSON
-    - Clicking create will download a JSON file; save the file as `google-groups-auth.json` in your cloned cloudfront-auth project directory
+    - Clicking create will download a JSON file; save the file as in your cloned cloudfront-auth project directory as `google-authz.json`
+    - Edit the JSON file and add the key `cloudfront_authz_groups` with an array of groups to be checked: `"cloudfront_authz_groups": [ "foo@example.com", "bar@example.com" ]`. (Don't forget the comma required to separate key/value pairs. Use a JSON validator to ensure your file has no syntax errors.)
 
-1. Perform the following setup as an administrator using the [G-Suite Console](https://admin.google.com/)
-
-
-1. Download your service account file
-```
-{
-  "type": "service_account",
-  "project_id": "example",
-  "private_key_id": "h54h8t1eg65s1d6fg1re81r651g",
-  "private_key": "-----BEGIN PRIVATE KEY-----\ndh54et5aa4rg5d4fht5e4h5d4fg5sdf54h5sh65s1651h51s\n-----END PRIVATE KEY-----\n",
-  "client_email": "cloudfront-google-authz@example.iam.gserviceaccount.com",
-  "client_id": "452521516513132321315",
-  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
-  "token_uri": "https://accounts.google.com/o/oauth2/token",
-  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
-  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/cloudfront-google-authz%40example.iam.gserviceaccount.com"
-}
-
-```
-2. Add **'cloudfront_authz_groups'** to the service account file and set its value to an array of google groups that you want the user to be a part of.
 ```
 {
   "type": "service_account",
@@ -53,3 +35,9 @@ The setup is a bit tricky, but the basic setups are:
 }
 
 ```
+
+1. Perform the following setup as an administrator using the [G-Suite Console](https://admin.google.com/)
+
+1. When building ZIP:
+    - Choose **Google Groups Lookup** as the authorization method
+    - For **Service Account Email** enter an email address that the service account will impersonate to query the Groups API.
