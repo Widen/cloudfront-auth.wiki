@@ -8,7 +8,7 @@ The setup is a bit tricky, but the basic setups are:
   1. Add Google G-Suite permissions to the service account
   1. Run the cloudfront-auth build to bundle the Google Groups authentication provider into the Lambda ZIP
 
-## Developers Console Setup
+## Google Developers Console Setup
 
 1. Perform the following steps using the Google [Developers Console](https://console.developers.google.com/)
     - Select the Project you created following the main README
@@ -40,7 +40,7 @@ The setup is a bit tricky, but the basic setups are:
 
 ```
 
-## Admin Console Setup
+## Google Suites Console Setup
 
 1. Perform the following setup as an administrator using the [G-Suite Console](https://admin.google.com/)
     - Navigate to `Security --> Advanced Settings --> Manage API client access`
