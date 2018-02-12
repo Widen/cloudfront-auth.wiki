@@ -2,15 +2,15 @@
 
 For fine-grained authorization control when using Google authentication a Google Groups lookup provider is provided. This is very handy if your development group already using groups mailing lists.
 
-The setup is a bit tricky, but the basic setups are:
-  1. Create a Google APIs service account
-  1. Edit JSON credentials file to add permissioned groups
-  1. Add Google G-Suite permissions to the service account
+The setup is a bit tricky, but the basic steps are:
+  1. Create a Google APIs service account that Lambda@Edge will use to query the Google Groups API
+  1. Edit JSON credentials file to add group email addresses that are allowed to access the Cloudfront distribution
+  1. Grant permissions for the service account to query your G-Suite groups
   1. Run the cloudfront-auth build to bundle the Google Groups authentication provider into the Lambda ZIP
 
 ## Google Developers Console Setup
 
-1. Perform the following steps using the Google [Developers Console](https://console.developers.google.com/)
+1. Perform the following steps using the [Google Developers Console](https://console.developers.google.com/)
     - Select the Project you created following the main README
     - On the Dashboard page, choose **Enable APIs and Services**
     - Enable two services: **Admin SDK** and **Google+ API**
@@ -42,9 +42,9 @@ The setup is a bit tricky, but the basic setups are:
 
 ## Google Suites Console Setup
 
-1. Perform the following setup as an administrator using the [G-Suite Console](https://admin.google.com/)
+1. Perform the following setup as an administrator using the [G-Suite Admin Console](https://admin.google.com/)
     - Navigate to `Security --> Advanced Settings --> Manage API client access`
-    - Enter the `client_id` value (`452521516513132321315 ` in the above example) in the *Client Name* field.
+    - Enter the `client_id` value (`452521516513132321315 ` in the above example) in the **Client Name** field.
     - Enter `https://www.googleapis.com/auth/admin.directory.group.member.readonly` in the **API Scopes** field.
     - Click **Authorize** to submit the values
 
