@@ -6,18 +6,22 @@ The setup is a bit tricky, but the basic setups are:
   1. Create a Google APIs service account
   1. Edit JSON credentials file to add permissioned groups
   1. Add Google G-Suite permissions to the service account
-  1. Run the cloudfront-auth build to bundle the authentication provider into the Lambda ZIP
+  1. Run the cloudfront-auth build to bundle the Google Groups authentication provider into the Lambda ZIP
 
-# Setup
+## Developers Console Setup
 
 1. Perform the following steps using the Google [Developers Console](https://console.developers.google.com/)
     - Select the Project you created following the main README
     - On the Dashboard page, choose **Enable APIs and Services**
     - Enable two services: **Admin SDK** and **Google+ API**
-    - On the **Credentials** page select **Service account key** from the Create credentials menu
-    - Choose *New service account* for the Service Account and enter a name (e.g `groups-query`); set **Role** selector to **Project --> Viewer**; set key type to JSON
-    - Clicking create will download a JSON file; save the file as in your cloned cloudfront-auth project directory as `google-authz.json`
+    - From the Hamburger menu on the left, choose **IAM & admin**, then **Service accounts**, click **Create service account**
+        - Enter a name (e.g `groups-query`)
+        - Set **Role** selector to **Project --> Viewer**
+        - Enable **Furnish a new private key** with key type of JSON
+        - Enable **Enable G Suite Domain-wide Delegation**
+        - Clicking create will download a JSON file; save the file as in your cloned cloudfront-auth project directory as `google-authz.json`
     - Edit the JSON file and add the key `cloudfront_authz_groups` with an array of groups to be checked: `"cloudfront_authz_groups": [ "foo@example.com", "bar@example.com" ]`. (Don't forget the comma required to separate key/value pairs. Use a JSON validator to ensure your file has no syntax errors.)
+    - Take note of the value of the `client_id` key. You will need this value in the next step.
 
 ```
 {
@@ -36,8 +40,15 @@ The setup is a bit tricky, but the basic setups are:
 
 ```
 
-1. Perform the following setup as an administrator using the [G-Suite Console](https://admin.google.com/)
+## Admin Console Setup
 
-1. When building ZIP:
+1. Perform the following setup as an administrator using the [G-Suite Console](https://admin.google.com/)
+    - Navigate to `Security --> Advanced Settings --> Manage API client access`
+    - Enter the `client_id` value (`452521516513132321315 ` in the above example) in the *Client Name* field.
+    - Enter `https://www.googleapis.com/auth/admin.directory.group.member.readonly` in the **API Scopes** field.
+    - Click **Authorize** to submit the values
+
+## Build Lambda ZIP
+1. Run `make`
     - Choose **Google Groups Lookup** as the authorization method
     - For **Service Account Email** enter an email address that the service account will impersonate to query the Groups API.
