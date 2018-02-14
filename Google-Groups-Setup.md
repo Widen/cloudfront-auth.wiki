@@ -10,16 +10,16 @@ The setup is a bit complicated, but the basic steps are:
 
 ## Google Developers Console Setup
 
-1. Perform the following steps using the [Google Developers Console](https://console.developers.google.com/)
-    - Select the Project you created following the main README
+1. First, follow the initial Google setup setups in the main README (stop before running `make`)
+1. Using the [Google Developers Console](https://console.developers.google.com/)
     - On the Dashboard page, choose **Enable APIs and Services**
     - Enable two services: **Admin SDK** and **Google+ API**
-    - From the Hamburger menu on the left, choose **IAM & admin**, then **Service accounts**, click **Create service account**
+    - From the Hamburger menu on the left, choose **IAM & admin**, then **Service accounts**, then **Create service account**
         - Enter a name (e.g `groups-query`)
         - Set **Role** selector to **Project --> Viewer**
         - Enable **Furnish a new private key** with key type of JSON
         - Enable **Enable G Suite Domain-wide Delegation**
-        - Clicking create will download a JSON file; save the file as in your cloned cloudfront-auth project directory as `google-authz.json`
+        - **Create** will download a JSON file; save the file as in your cloned cloudfront-auth project directory as `google-authz.json`
     - Edit the JSON file and add the key `cloudfront_authz_groups` with an array of groups to be checked: `"cloudfront_authz_groups": [ "foo@example.com", "bar@example.com" ]`. (Don't forget the comma required to separate key/value pairs. Use a JSON validator to ensure your file has no syntax errors.)
     - Take note of the value of the `client_id` key. You will need this value in the next step.
 
@@ -51,4 +51,4 @@ The setup is a bit complicated, but the basic steps are:
 ## Build Lambda ZIP
 1. Run `make`
     - Choose **Google Groups Lookup** as the authorization method
-    - For **Service Account Email** enter an email address that the service account will impersonate to query the Groups API.
+    - For **Service Account Email** enter an email address that the service account will impersonate to query the Groups API. This user will need sufficient permissions to view members the configured groups.
