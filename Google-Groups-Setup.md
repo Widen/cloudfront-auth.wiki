@@ -1,11 +1,11 @@
 # Google Groups Authorization
 
-For fine-grained authorization control when using Google authentication a Google Groups lookup provider is provided. This is very handy if your development group already using groups mailing lists.
+If using Google authentication, you can add fine-grained authorization control by using the provided Google Groups lookup service. This is very convenient if already use Google Groups mailing lists.
 
-The setup is a bit tricky, but the basic steps are:
+The setup is a bit complicated, but the basic steps are:
   1. Create a Google APIs service account that Lambda@Edge will use to query the Google Groups API
-  1. Edit JSON credentials file to add group email addresses that are allowed to access the Cloudfront distribution
-  1. Grant permissions for the service account to query your G-Suite groups
+  1. Edit the service account credentials JSON file to add the group email addresses that are allowed to access the Cloudfront distribution
+  1. Grant permissions for the APIs service account to query your Google Groups domain
   1. Run the cloudfront-auth build to bundle the Google Groups authentication provider into the Lambda ZIP
 
 ## Google Developers Console Setup
