@@ -3,8 +3,10 @@
 # How it works
 Tests are done by manually invoking the Lambda function without going through CloudFront. Upon manual invocation, a simulated CloudFront payload is used exactly as it would be in production. The responses are then stored in a log for further analysis. To avoid using the production endpoint for CloudFront, we setup a local server and use ngrok to get a temporary endpoint. As a result, tests can be executed without risking the security of content distributed by CloudFront.
 
+To begin tests, go to the root directory and run `npm test -- distribution` where `distribution` is the distribution you named in build.
+
 ## Test Configuration
-In a file called `config` within the `tests` folder, fill in the information below. Note: aws information can be found [here](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html).
+In a file called `config` within your distribution folder, fill in the information below. Note: aws information can be found [here](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html).
 * `port`
     * Port that local server listens to. ngrok exposes this port.
 * `auth`
