@@ -6,7 +6,7 @@ Tests are done by manually invoking the Lambda function without going through Cl
 To begin tests, create a test configuration file placed in your distribution folder (see below). Next, go to the root directory and run `npm test -- distribution` where `distribution` is the distribution you named in build.
 
 ## Test Configuration
-In a file called `test-config.json` within your distribution folder, fill in the information below. Note: aws information can be found [here](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html).
+In a file called `config-test.json` within your distribution folder, fill in the information below. Note: aws information can be found [here](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html).
 * `port`
     * Port that local server listens to. ngrok exposes this port.
 * `auth`
