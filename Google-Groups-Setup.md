@@ -1,6 +1,6 @@
 # Google Groups Authorization
 
-If using Google authentication, you can add fine-grained authorization control by using the provided Google Groups lookup service. This is very convenient if already use Google Groups mailing lists.
+If using Google authentication, you can add fine-grained authorization control by using the provided Google Groups lookup service. This is very convenient if your organization already use Google Groups mailing lists.
 
 The setup is a bit complicated, but the basic steps are:
   1. Create a Google APIs service account that Lambda@Edge will use to query the Google Groups API
