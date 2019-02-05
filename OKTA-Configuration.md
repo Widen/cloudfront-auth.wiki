@@ -1,8 +1,8 @@
 1. Sign in to OKTA with your administrator account and navigate to the `Applications` tab.
 1. Add Application
     1. Select the `Web` application type
-    1. Base URI: CloudFront distribution domain name (https://{cf-endpoint}.cloudfront.net)
-    1. Login Redirect URI: CloudFront distribution domain name with callback path (https://{cf-endpoint}.cloudfront.net/_callback)
+    1. Base URI: CloudFront distribution domain name (`https://{cf-endpoint}.cloudfront.net`)
+    1. Login Redirect URI: CloudFront distribution domain name with callback path (`https://{cf-endpoint}.cloudfront.net/_callback`)
     1. Group Assignments: Optional
     1. Grant Type Allowed: Authorization Code
     1. Done
