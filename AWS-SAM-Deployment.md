@@ -8,7 +8,7 @@ cloudfront-auth now supports deployment with AWS' [Serverless Application Model]
         Properties:
           CodeUri: distributions/{distribution name}/
           Role: !GetAtt LambdaEdgeFunctionRole.Arn
-          Runtime: nodejs6.10
+          Runtime: nodejs8.10
           Handler: index.handler
           Timeout: 5
           AutoPublishAlias: LIVE
